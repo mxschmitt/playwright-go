@@ -129,6 +129,21 @@ Refer to the [Dockerfile.example](./Dockerfile.example) to build your own Docker
 * [Using a locally installed Chrome](./examples/use-local-chrome/main.go)
 * [Record a video](./examples/video/main.go)
 
+## Connect to an existing Chromium browser
+
+The [remote Chrome example](./examples/use-remote-chrome/main.go) installs the
+Playwright driver with `SkipInstallBrowsers` and connects over CDP. It creates a
+temporary context, checks the title of a page it creates, and closes the context
+before disconnecting from the browser.
+
+Set `BROWSER_CDP_URL` to the complete browser-level WebSocket address, including
+any path and query string. For one hosted example, see the
+[Cloudbrowser connection guide](https://cloudbrowser.tv/docs/connections).
+
+```shell
+go run ./examples/use-remote-chrome/main.go
+```
+
 ## How does it work?
 
 Playwright is a Node.js library which uses:
